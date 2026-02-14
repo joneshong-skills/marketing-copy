@@ -6,7 +6,7 @@ description: >-
   "電子報文案", "landing page 文案", "社群媒體內容", mentions marketing copywriting,
   or discusses persuasive writing, conversion copy, email campaigns, or social content creation.
 version: 0.1.1
-tools: Read, Write, Edit, Glob, WebSearch
+tools: Read, Write, Edit, Glob, WebSearch, Task
 ---
 
 # Marketing Copy

@@ -5,13 +5,24 @@ description: >-
   "draft email sequence", "write ad copy", "social media content", "行銷文案", "寫廣告文案",
   "電子報文案", "landing page 文案", "社群媒體內容", mentions marketing copywriting,
   or discusses persuasive writing, conversion copy, email campaigns, or social content creation.
-version: 0.1.1
-tools: Read, Write, Edit, Glob, WebSearch, Task
+version: 0.2.0
+tools: Read, Write, Edit, Glob, WebSearch, Task, sandbox_execute
 ---
 
 # Marketing Copy
 
 Marketing copywriting specialist for landing pages, email sequences, social media, paid ads, and product copy. Adapted from coreyhaines31/marketingskills with environment integrations.
+
+## Agent Delegation
+
+Delegate copy drafting to `writer` agent per content piece (landing page, email, social post).
+
+```
+Main context (brief intake, framework selection, A/B strategy)
+  └─ Task(subagent_type: writer, prompt: "Draft landing page hero copy using AIDA framework for [product]. Brand voice: [voice]. Audience: [audience]. Return final copy only.")
+```
+
+Secondary: use `smart-search` (via main context) for market research before delegating drafting.
 
 ## Core Principles
 
@@ -146,11 +157,21 @@ If the user provides existing copy or a brand guide, match that voice exactly.
 ## Workflow
 
 1. **Brief**: Gather product, audience, goal, channel, voice, and constraints.
+   - **Sandbox acceleration**: When the user provides existing marketing materials (brand guide, competitor samples, past campaigns), use `sandbox_execute` to batch-read all files and extract key attributes (voice, tone markers, competitor positioning, audience segments) into a structured brief — avoiding loading raw documents into context.
 2. **Research**: Use `smart-search` if market context is needed.
 3. **Draft**: Write copy using the appropriate framework and channel format.
 4. **Variations**: Provide A/B alternatives.
 5. **Review**: Present copy with rationale for key choices.
 6. **Deliver**: Output as text, or export via `docx`/`xlsx` if requested. Hand off to `frontend-design` for landing pages.
+
+## Sandbox Optimization
+
+Workflow Step 1 (Brief) and Step 2 (Research) benefit from sandbox execution:
+
+- **Brief intake**: Batch-read brand guidelines, existing copy samples, and competitor materials in one call. Returns structured voice profile + competitive positioning summary (~200 tokens) instead of full document text.
+- **Research aggregation**: When `smart-search` returns multiple source files, batch-process them in sandbox to extract actionable data points.
+
+Principle: **Data gathering + extraction → sandbox; creative copywriting → LLM.**
 
 ## Continuous Improvement
 

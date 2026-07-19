@@ -1,12 +1,9 @@
 ---
 name: marketing-copy
-description: >-
-  This skill should be used when the user asks to "write marketing copy", "create landing page copy",
-  "draft email sequence", "write ad copy", "social media content", "行銷文案", "寫廣告文案",
-  "電子報文案", "landing page 文案", "社群媒體內容", mentions marketing copywriting,
-  or discusses persuasive writing, conversion copy, email campaigns, or social content creation.
+description: "copy, marketing, write, create, landing, page, draft, 行銷文案, 寫廣告文案, 電子報文案"
 version: 0.2.0
 tools: Read, Write, Edit, Glob, WebSearch, Task, sandbox_execute
+disable-model-invocation: true
 ---
 
 # Marketing Copy

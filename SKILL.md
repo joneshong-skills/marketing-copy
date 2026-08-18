@@ -3,7 +3,6 @@ name: marketing-copy
 description: "copy, marketing, write, create, landing, page, draft, 行銷文案, 寫廣告文案, 電子報文案"
 version: 0.2.0
 tools: Read, Write, Edit, Glob, WebSearch, Task, sandbox_execute
-disable-model-invocation: true
 ---
 
 # Marketing Copy
